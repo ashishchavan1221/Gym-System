@@ -1,0 +1,130 @@
+							Slip 6	
+							Q1 A) Core Java
+ 
+import java.io.*;
+class NumZero extends Exception{}
+public class Slip6A {
+static int n;
+public static void main(String args[]){
+int first,last=0;
+DataInputStream dr = new DataInputStream(System.in);
+try {
+System.out.println("Enter Number : ");
+n = Integer.parseInt(dr.readLine());
+if(n!=0){
+last = n % 10;
+first = n;
+while(n>=10){
+n = n / 10;
+}
+first=n;
+System.out.print("Sum of First and Last Number is : " +(first + last));
+}
+else{
+throw new NumZero();
+}
+} catch (NumZero nz) {
+System.out.println("Number is Zero");
+}
+catch(Exception e){}
+}
+}
+ 
+								Q1 B)
+import java.util.Scanner; 
+public class Transposematrix {
+public static void main(String[] args) {
+Scanner sc= new Scanner(System.in);
+System.out.print("Enter rows of matrix : ");
+int row=sc.nextInt();
+System.out.print("Enter column of matrix : ");
+int col=sc.nextInt();
+int[][] matrix = new int[row][col];
+//create and insert value
+for (int i=0;i<row;i++){
+for(int j=0;j<col;j++){
+System.out.print("element at index ["+i+"]["+j+"] :");
+matrix[i][j]=sc.nextInt();
+}
+}
+sc.close();
+//print value of matrix
+System.out.println("\nReal matrix :-\n");
+for (int i=0;i<row;i++){
+for(int j=0;j<col;j++){
+System.out.print(matrix[i][j]+" ");
+}
+System.out.println();
+}
+System.out.println("\nTranspose of matrix :-\n");
+for (int i=0;i<row;i++){
+for(int j=0;j<col;j++){
+System.out.print(matrix[j][i]+" ");
+}
+System.out.println();
+}
+}
+}
+ 
+							Q2 A) Python
+import math
+ 
+class cube():
+	def __init__(self,edge):
+		self.edge=edge
+ 
+	def cube_area(self):
+		cubearea=6*self.edge*self.edge
+		print("Area of cube :",cubearea)
+ 
+	def cube_volume(self):
+		cubevolume=self.edge*self.edge*self.edge
+		print("Volume of cube :",cubevolume)
+ 
+class sphere():
+	def __init__(self,radius):
+		self.radius=radius
+ 
+	def sphere_area(self):
+		spherearea=4*math.pi*self.radius*self.radius
+		print("Area of sphere :",spherearea)
+ 
+	def sphere_volume(self):
+		spherevolume=float(4/3*math.pi*self.radius**3)
+		print("volume of sphere :",spherevolume)
+ 
+e1=cube(5)
+e1.cube_area()
+e1.cube_volume()
+ 
+r1=sphere(5)
+r1.sphere_area()
+r1.sphere_volume()
+ 
+								Q2 B)
+from tkinter import*
+	Win= Tk()
+ 
+win.geometry("650x250")
+	def size 10:
+		text.config(font=('Arial",20)) 
+		text.config(bg="gray51", fg="white")
+	def size 20:
+		text.config(font=('Helvetica bold', 40))
+		text.config(bg="white", fg= "red")
+ 
+text-Label(win, text="Hello World!")
+text.pack()
+frame Frame(win)
+ 
+#Create a label 
+Label(frame, text="Select the Font-Size").pack()
+ 
+#Create Buttons for styling the label
+button1=Checkbutton(frame, text="Arial - 20", command=size_1)
+button1 pack(pady-10)
+	button2= Checkbutton(frame, text="Helvetica - 40", command=size_2)
+button2 pack(pady=10)
+ 
+frame.pack
+win.mainloop()
